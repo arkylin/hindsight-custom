@@ -28,6 +28,8 @@ env:
   REGISTRY: ghcr.io
   IMAGE: ghcr.io/arkylin/hindsight
   UPSTREAM: vectorize-io/hindsight
+  # 基础镜像仓库：api-only 变体（无控制平面、无 torch 系依赖）
+  BASE_REPO: vectorize-io/hindsight-api
   PACKAGE: hindsight
 
 jobs:
@@ -133,7 +135,7 @@ jobs:
           BASE_SUFFIX: ${{ matrix.base_suffix }}
         run: |
           set -euo pipefail
-          BASE="${REGISTRY}/${UPSTREAM}:${VERSION}${BASE_SUFFIX}"
+          BASE="${REGISTRY}/${BASE_REPO}:${VERSION}${BASE_SUFFIX}"
           if ! docker manifest inspect "$BASE" >/dev/null 2>&1; then
             echo "::error::Base image not found: $BASE (release images may still be building; retry next run)"
             exit 1
