@@ -28,8 +28,8 @@ env:
   REGISTRY: ghcr.io
   IMAGE: ghcr.io/arkylin/hindsight
   UPSTREAM: vectorize-io/hindsight
-  # 基础镜像仓库：api-only 变体（无控制平面、无 torch 系依赖）
-  BASE_REPO: vectorize-io/hindsight-api
+  # 基础镜像仓库：standalone 变体（含控制平面前端，无 torch 系依赖）
+  BASE_REPO: vectorize-io/hindsight
   PACKAGE: hindsight
 
 jobs:

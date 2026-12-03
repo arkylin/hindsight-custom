@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-ARG HINDSIGHT_IMAGE=ghcr.io/vectorize-io/hindsight-api:latest-slim
+ARG HINDSIGHT_IMAGE=ghcr.io/vectorize-io/hindsight:latest-slim
 FROM ${HINDSIGHT_IMAGE}
 
 COPY upstream/hindsight-extensions/static-keys-tenant/hindsight_ext_static_keys_tenant /app/extensions/hindsight_ext_static_keys_tenant
